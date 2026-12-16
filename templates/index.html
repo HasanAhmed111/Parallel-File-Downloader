@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Parallel Fusion Downloader</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <nav class="navbar">
+
+            <div class="nav-left">
+
+                <div class="logo-box">
+                    ⚡
+                </div>
+
+                <div class="brand">
+
+                    <h1>
+                        Parallel Fusion
+                    </h1>
+
+                    <p>
+                        Multi-Threaded File Downloader
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="nav-right">
+
+                <button
+                    id="themeToggle"
+                    class="nav-btn theme-btn"
+                >
+                    🌙
+                </button>
+
+                <button
+                    class="nav-btn downloads-btn"
+                    onclick="openDownloads()"
+                >
+                    📂 Open Downloads
+                </button>
+
+            </div>
+
+        </nav>
+
+
+        <section class="hero-card">
+
+            <div class="hero-content">
+
+                <h2>
+                    High-Speed Parallel Downloads
+                </h2>
+
+                <p>
+                    Download files faster using intelligent
+                    multi-threaded chunk processing.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2 class="section-title">
+                Download Configuration
+            </h2>
+
+            <input
+                id="url"
+                placeholder="Paste file URL here..."
+            >
+
+            <div class="thread-section">
+
+                <div class="thread-top">
+
+                    <label>
+                        Download Threads
+                    </label>
+
+                    <span id="threadCount">
+                        4
+                    </span>
+
+                </div>
+
+                <div class="thread-controls">
+
+                    <input
+                        type="range"
+                        id="threadSlider"
+                    >
+
+                    <input
+                        type="number"
+                        id="threadInput"
+                        min="1"
+                    >
+
+                </div>
+
+            </div>
+
+            <div id="systemInfo"></div>
+
+            <div class="button-group">
+
+                <button
+                    id="startBtn"
+                    class="start"
+                    onclick="startDownload()"
+                >
+                    ▶ Start
+                </button>
+
+                <button
+                    id="pauseBtn"
+                    class="pause"
+                    onclick="pauseDownload()"
+                    disabled
+                >
+                    ⏸ Pause
+                </button>
+
+                <button
+                    id="resumeBtn"
+                    class="resume"
+                    onclick="resumeDownload()"
+                    disabled
+                >
+                    ▶ Resume
+                </button>
+
+                <button
+                    id="cancelBtn"
+                    class="cancel"
+                    onclick="cancelDownload()"
+                    disabled
+                >
+                    ✖ Cancel
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2 class="section-title">
+                Download Progress
+            </h2>
+
+            <progress
+                id="mainProgress"
+                value="0"
+                max="100"
+            >
+            </progress>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+
+                    <h3>Status</h3>
+
+                    <p id="status">
+                        Idle
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>Speed</h3>
+
+                    <p id="speed">
+                        0 MB/s
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>Progress</h3>
+
+                    <p id="progressText">
+                        0%
+                    </p>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>ETA</h3>
+
+                    <p id="eta">
+                        N/A
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="card">
+
+            <h2 class="section-title">
+                Thread Activity
+            </h2>
+
+            <div id="threadContainer"></div>
+
+        </section>
+
+        <footer class="site-footer">
+            
+            <div class="footer-brand">
+                <p class="footer-subtitle">Project Developed By</p>
+            </div>
+            
+            <div class="footer-group-grid">
+                <div class="member-box">
+                    <span class="member-name">Hasan Ahmed Shaikh</span>
+                    <span class="member-id">BDA-23F-009</span>
+                </div>
+                <div class="member-box">
+                    <span class="member-name">Noor Hassan Shah</span>
+                    <span class="member-id">BDA-23F-033</span>
+                </div>
+                <div class="member-box">
+                    <span class="member-name">Muhammad Hassan Sadiq</span>
+                    <span class="member-id">BDA-23F-004</span>
+                </div>
+                <div class="member-box">
+                    <span class="member-name">Muhammad Amir Ansari</span>
+                    <span class="member-id">BDA-23F-040</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <div id="toastContainer"></div>
+
+    <script src="/static/app.js"></script>
+
+    <script>
+
+        const toggleBtn =
+            document.getElementById("themeToggle");
+
+        toggleBtn.addEventListener("click", () => {
+
+            document.body.classList.toggle("light-mode");
+
+            if (
+                document.body.classList.contains(
+                    "light-mode"
+                )
+            ) {
+                toggleBtn.innerHTML = "☀";
+            }
+
+            else {
+                toggleBtn.innerHTML = "🌙";
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>
